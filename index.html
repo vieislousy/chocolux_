@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ChocoLux - Premium Artisan Chocolates</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #311D1A; /* Deep, dark chocolate brown */
+            color: #F5F3F1;
+        }
+        .font-playfair {
+            font-family: 'Playfair Display', serif;
+        }
+        .hero-section {
+            position: relative;
+            height: 80vh;
+            background-image: url('https://t3.ftcdn.net/jpg/02/42/11/72/360_F_242117284_FyhQaHVNf76gqsNHNM54I0kTRxcC2Dl8.jpg');
+            background-size: cover;
+            background-position: center;
+        }
+        .hero-overlay {
+            position: absolute;
+            inset: 0;
+            background-color: rgba(0,0,0,0.5);
+            display: flex;
+            align-items: center;
+        }
+        .btn {
+            @apply inline-block px-8 py-3 text-sm font-semibold tracking-wider uppercase transition-all duration-300 rounded-lg;
+        }
+        .btn-primary {
+            @apply bg-amber-600 text-white hover:bg-amber-700 shadow-lg hover:shadow-xl;
+        }
+        .btn-secondary {
+            @apply bg-gray-700 text-white hover:bg-gray-800;
+        }
+        .product-card {
+            @apply bg-[#4A2C2A] rounded-xl shadow-lg overflow-hidden transform hover:-translate-y-2 transition-transform duration-300 ease-in-out flex flex-col;
+        }
+        .product-card-content {
+    @apply p-6 flex-grow flex flex-col;
+}
+.section-title {
+    @apply text-5xl md:text-6xl font-playfair text-amber-300 mb-4 text-center;
+}
+.section-subtitle {
+    @apply text-lg text-gray-300 mb-12 text-center max-w-2xl mx-auto;
+}
+/* Cart Styles */
+#cart-overlay {
+    @apply fixed inset-0 bg-black bg-opacity-50 z-50 transition-opacity duration-300 hidden opacity-0;
+}
+#cart-panel {
+    @apply fixed top-0 right-0 h-full w-full max-w-md bg-[#311D1A] shadow-2xl z-50 transform translate-x-full transition-transform duration-300;
+    display: flex;
+    flex-direction: column;
+}
+#cart-panel.open {
+    @apply translate-x-0;
+}
+#cart-overlay.open {
+    @apply block opacity-100;
+}
+</style>
+</head>
+<body>
+
+<header class="bg-[#311D1A]/80 backdrop-blur-lg shadow-md sticky top-0 z-50">
+    <nav class="container mx-auto px-6 py-4 flex justify-between items-center">
+        <a href="#" class="text-3xl font-playfair font-bold text-amber-300">ChocoLux</a>
+        <div class="hidden md:flex items-center space-x-8">
+            <a href="#home" class="text-gray-300 hover:text-amber-300 transition-colors">Home</a>
+            <a href="#premium-chocolates" class="text-gray-300 hover:text-amber-300 transition-colors">Premium</a>
+            <a href="#dark-chocolates" class="text-gray-300 hover:text-amber-300 transition-colors">Dark</a>
+            <a href="#affordable-chocolates" class="text-gray-300 hover:text-amber-300 transition-colors">Affordable</a>
+            <a href="#about" class="text-gray-300 hover:text-amber-300 transition-colors">About Us</a>
+        </div>
+        <div class="flex items-center space-x-5">
+            <button id="cart-button" class="relative text-gray-300 hover:text-amber-300">
+                <i class="fas fa-shopping-cart"></i>
+                <span id="cart-count" class="absolute -top-2 -right-2 bg-amber-600 text-white text-xs rounded-full h-5 w-5 flex items-center justify-center">0</span>
+            </button>
+            <button class="md:hidden text-gray-300 hover:text-amber-300" id="mobile-menu-button">
+                <i class="fas fa-bars text-xl"></i>
+            </button>
+        </div>
+    </nav>
+    <div class="hidden md:hidden" id="mobile-menu">
+        <a href="#home" class="block py-2 px-4 text-sm text-gray-300 hover:bg-[#4A2C2A]">Home</a>
+        <a href="#premium-chocolates" class="block py-2 px-4 text-sm text-gray-300 hover:bg-[#4A2C2A]">Premium</a>
+        <a href="#dark-chocolates" class="block py-2 px-4 text-sm text-gray-300 hover:bg-[#4A2C2A]">Dark</a>
+        <a href="#affordable-chocolates" class="block py-2 px-4 text-sm text-gray-300 hover:bg-[#4A2C2A]">Affordable</a>
+        <a href="#about" class="block py-2 px-4 text-sm text-gray-300 hover:bg-[#4A2C2A]">About Us</a>
+    </div>
+</header>
+
+<main>
+    <section id="home" class="hero-section text-white">
+        <div class="hero-overlay">
+            <div class="container mx-auto px-6 text-center md:text-left">
+                <div class="bg-transparent md:bg-black/40 p-8 rounded-lg inline-block">
+                    <h1 class="text-4xl md:text-6xl font-playfair font-bold mb-4">Indulge Your Senses</h1>
+                    <p class="text-lg md:text-xl mb-8 max-w-lg mx-auto md:mx-0">Experience the exquisite taste of handcrafted artisan chocolates, made with the finest ingredients.</p>
+                    <a href="#shop" class="btn btn-primary">Shop Now</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="premium-chocolates" class="py-20 bg-[#4A2C2A]/50">
+        <div class="container mx-auto px-6">
+            <h2 class="section-title">Premium Collection</h2>
+            <p class="section-subtitle">Discover our most luxurious and exquisite chocolates, crafted for the discerning palate.</p>
+            <div id="premium-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+                </div>
+        </div>
+    </section>
+
+    <section id="dark-chocolates" class="py-20">
+        <div class="container mx-auto px-6">
+            <h2 class="section-title">Dark Chocolate Delights</h2>
+            <p class="section-subtitle">Rich, intense, and satisfying. Explore our selection of high-cacao dark chocolates.</p>
+            <div id="dark-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+                </div>
+        </div>
+    </section>
+
+    <section id="affordable-chocolates" class="py-20 bg-[#4A2C2A]/50">
+        <div class="container mx-auto px-6">
+            <h2 class="section-title">Everyday Indulgences</h2>
+            <p class="section-subtitle">Perfect for a daily treat, these chocolates offer incredible flavor at an accessible price.</p>
+            <div id="affordable-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+                </div>
+        </div>
+    </section>
+
+    <section id="about" class="py-20">
+        <div class="container mx-auto px-6">
+            <div class="flex flex-col md:flex-row items-center gap-12">
+                <div class="md:w-1/2">
+                    <img src="https://placehold.co/600x400/5D4037/FFFFFF?text=Our+Kitchen" alt="Our Story" class="rounded-xl shadow-2xl w-full" onerror="this.onerror=null;this.src='https://placehold.co/600x400/cccccc/000?text=Image+Not+Found';">
+                </div>
+                <div class="md:w-1/2">
+                    <h2 class="section-title text-left">The ChocoLux Story</h2>
+                    <p class="text-gray-300 mb-4">Founded in 2025, ChocoLux began with a simple passion: to create the world's most decadent and memorable chocolates. We travel the globe to source ethically grown, high-quality cacao beans, and transform them into works of art in our small-batch kitchen.</p>
+                    <p class="text-gray-300 mb-8">Every piece is a testament to our dedication to craftsmanship, flavor, and the simple joy that a perfect piece of chocolate can bring.</p>
+                    <a href="#" class="btn btn-secondary">Learn More</a>
+                </div>
+            </div>
+        </div>
+    </section>
+</main>
+
+<footer id="contact" class="bg-gray-900 text-gray-400 py-12">
+    <div class="container mx-auto px-6">
+         <div class="border-t border-gray-700 mt-8 pt-6 text-center text-sm">
+            <p>&copy; 2025 ChocoLux. All Rights Reserved. Designed with <i class="fas fa-heart text-amber-500"></i>.</p>
+        </div>
+    </div>
+</footer>
+
+<div id="cart-overlay"></div>
+
+<aside id="cart-panel">
+    <div class="p-6 border-b border-amber-800 flex justify-between items-center">
+        <h2 class="text-2xl font-playfair text-amber-300">Your Cart</h2>
+        <button id="close-cart-btn" class="text-3xl text-gray-400 hover:text-white">&times;</button>
+    </div>
+    <div id="cart-items" class="flex-grow p-6 overflow-y-auto">
+        </div>
+    <div class="p-6 border-t border-amber-800">
+        <div class="flex justify-between items-center mb-4">
+            <span class="text-lg text-gray-300">Subtotal</span>
+            <span id="cart-subtotal" class="text-2xl font-bold text-amber-300">₹0.00</span>
+        </div>
+        <button class="btn btn-primary w-full">Proceed to Checkout</button>
+    </div>
+</aside>
+
+<script>
+    // --- DATA ---
+    const products = [
+        {
+            name: "Velvet Truffles",
+            description: "A rich, creamy ganache coated in fine cocoa powder.",
+            price: 2199,
+            image: "RedVelvetTruffles2-2.jpg"
+        },
+        {
+            name: "Artisanal Dark Bar",
+            description: "72% single-origin cacao with notes of cherry and coffee.",
+            price: 1099,
+            image: "Artisanal-60PcDarkwithJaggery-ChocolateBars2.jpg"
+        },
+        {
+            name: "Sea Salt Caramels",
+            description: "Buttery caramel enrobed in milk chocolate, topped with sea salt.",
+            price: 1759,
+            image: "Salted-Caramels-Recipe-1-1200.jpg"
+        },
+        {
+            name: "Berry Burst",
+            description: "Dark chocolate filled with raspberry & blueberry ganache.",
+            price: 1659,
+            image: "Berryburst.jpg"
+        },
+        {
+            name: "Almond Gold",
+            description: "Roasted almonds dipped in golden caramel and milk chocolate.",
+            price: 1799,
+            image: "Almondgold.jpg"
+        },
+        {
+            name: "Classic S'mores Bar",
+            description: "A classic combination of milk chocolate, toasted marshmallow, and graham cracker.",
+            price: 899,
+            image: "Classicmilkbar.jpg"
+        },
+        {
+            name: "Honeycomb Crisp",
+            description: "Crispy honeycomb pieces in a rich milk chocolate shell.",
+            price: 750,
+            image: "Honeycombcrisp.jpg"
+        },
+        {
+            name: "Caramel Swirl Bar",
+            description: "Smooth caramel swirled through a decadent milk chocolate bar.",
+            price: 950,
+            image: "Caramelswirlbar.jpg"
+        },
+        {
+            name: "Orange Zest Bar",
+            description: "Zesty orange essence with a smooth dark chocolate finish.",
+            price: 650,
+            image: "Orangezestbar.webp"
+        },
+        {
+            name: "Peanut Butter Cups",
+            description: "A classic combination of creamy peanut butter and milk chocolate.",
+            price: 799,
+            image: "Peanutbuttercups.jpg"
+        },
+        {
+            name: "White Chocolate Drops",
+            description: "Sweet, buttery white chocolate drops that melt in your mouth.",
+            price: 599,
+            image: "Whitechocolatedrops.jpg"
+        },
+        {
+            name: "Espresso Bean Bar",
+            description: "Dark chocolate with finely ground, roasted espresso beans for a rich, bold flavor.",
+            price: 1150,
+            image: "Espressobeanbar.jpg"
+        },
+                {
+            name: "Chili Mango Crunch",
+            description: "An adventurous dark chocolate with hints of chili and sweet dried mango.",
+            price: 950,
+            image: "Chilimangocrunch.jpg"
+        },
+        {
+            name: "Sea Salt & Cacao Nibs",
+            description: "A sophisticated dark bar with crunchy cacao nibs and a touch of sea salt.",
+            price: 1200,
+            image: "Seasaltcacaonibs.jpg"
+        },
+        {
+            name: "Raspberry Ganache Cube",
+            description: "Silky raspberry ganache perfectly encased in a rich dark chocolate shell.",
+            price: 1550,
+            image: "Raspberryganachecube.jpg"
+        },
+        {
+            name: "Double Dark Fudge",
+            description: "An incredibly rich, pure dark chocolate fudge, ideal for true chocolate lovers.",
+            price: 850,
+            image: "Doubledarkfudge.jpg"
+        }
+    ];
+
+    let cart = [];
+
+    // --- DOM ELEMENTS ---
+    const mobileMenuButton = document.getElementById('mobile-menu-button');
+    const mobileMenu = document.getElementById('mobile-menu');
+    const premiumGrid = document.getElementById('premium-grid');
+    const darkGrid = document.getElementById('dark-grid');
+    const affordableGrid = document.getElementById('affordable-grid');
+    const cartButton = document.getElementById('cart-button');
+    const closeCartBtn = document.getElementById('close-cart-btn');
+    const cartPanel = document.getElementById('cart-panel');
+    const cartOverlay = document.getElementById('cart-overlay');
+    const cartItemsContainer = document.getElementById('cart-items');
+    const cartCountEl = document.getElementById('cart-count');
+    const cartSubtotalEl = document.getElementById('cart-subtotal');
+
+    // --- CART FUNCTIONS ---
+    function addToCart(productName) {
+        const product = products.find(p => p.name === productName);
+        const cartItem = cart.find(item => item.name === productName);
+
+        if (cartItem) {
+            cartItem.quantity++;
+        } else {
+            cart.push({ ...product, quantity: 1 });
+        }
+        renderCart();
+        openCart();
+    }
+
+    function removeFromCart(productName) {
+        cart = cart.filter(item => item.name !== productName);
+        renderCart();
+    }
+
+    function changeQuantity(productName, quantity) {
+        const cartItem = cart.find(item => item.name === productName);
+        if (cartItem) {
+            cartItem.quantity = quantity;
+            if (cartItem.quantity <= 0) {
+                removeFromCart(productName);
+            } else {
+                renderCart();
+            }
+        }
+    }
+
+    function renderCart() {
+        cartItemsContainer.innerHTML = '';
+        if (cart.length === 0) {
+            cartItemsContainer.innerHTML = `<p class="text-gray-400">Your cart is empty.</p>`;
+        } else {
+            cart.forEach(item => {
+                const itemEl = document.createElement('div');
+                itemEl.className = 'flex items-center gap-4 mb-4';
+                itemEl.innerHTML = `
+                    <img src="${item.image}" alt="${item.name}" class="w-16 h-16 rounded-lg object-cover">
+                    <div class="flex-grow">
+                        <h4 class="font-bold text-amber-300">${item.name}</h4>
+                        <p class="text-sm text-gray-400">₹${item.price.toFixed(2)}</p>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <input type="number" value="${item.quantity}" min="1" class="w-14 p-1 rounded bg-[#4A2C2A] text-white text-center quantity-input" data-name="${item.name}">
+                    </div>
+                    <button class="text-red-400 hover:text-red-300 remove-btn" data-name="${item.name}">&times;</button>
+                `;
+                cartItemsContainer.appendChild(itemEl);
+            });
+        }
+        updateCartSummary();
+    }
+    
+    function updateCartSummary() {
+        const subtotal = cart.reduce((sum, item) => sum + item.price * item.quantity, 0);
+        const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+
+        cartSubtotalEl.textContent = `₹${subtotal.toFixed(2)}`;
+        cartCountEl.textContent = totalItems;
+    }
+    
+    function openCart() {
+        cartPanel.classList.add('open');
+        cartOverlay.classList.add('open');
+    }
+
+    function closeCart() {
+        cartPanel.classList.remove('open');
+        cartOverlay.classList.remove('open');
+    }
+
+    // --- UI FUNCTIONS ---
+    function displayProducts() {
+        premiumGrid.innerHTML = '';
+        darkGrid.innerHTML = '';
+        affordableGrid.innerHTML = '';
+        
+        const premiumProducts = products.filter(p => p.price > 1600);
+        const darkProducts = products.filter(p => (p.price >= 300 && p.price <= 1600 && p.description.toLowerCase().includes('dark')) || p.name.toLowerCase().includes('dark'));
+        const affordableProducts = products.filter(p => p.price <= 1000 && !darkProducts.some(dark => dark.name === p.name));
+
+        premiumProducts.forEach(product => {
+            const card = createProductCard(product);
+            premiumGrid.appendChild(card);
+        });
+        
+        darkProducts.forEach(product => {
+            const card = createProductCard(product);
+            darkGrid.appendChild(card);
+        });
+
+        affordableProducts.forEach(product => {
+            const card = createProductCard(product);
+            affordableGrid.appendChild(card);
+        });
+    }
+
+    function createProductCard(product) {
+        const card = document.createElement('div');
+        card.className = 'product-card';
+        card.innerHTML = `
+            <img src="${product.image}" alt="${product.name}" class="w-full h-64 object-cover" onerror="this.onerror=null;this.src='https://placehold.co/400x400/cccccc/000?text=Image+Not+Found';">
+            <div class="product-card-content">
+                <div>
+                    <h3 class="text-xl font-playfair font-bold text-amber-300 mb-2">${product.name}</h3>
+                    <p class="text-gray-300 text-sm mb-4">${product.description}</p>
+                </div>
+                <div class="mt-auto">
+                    <div class="flex justify-between items-center">
+                        <span class="text-xl font-bold text-amber-400">₹${product.price.toFixed(2)}</span>
+                        <button class="btn btn-primary text-xs px-4 py-2 add-to-cart-btn" data-name="${product.name}">Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+        `;
+        return card;
+    }
+
+    // --- EVENT LISTENERS ---
+    mobileMenuButton.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
+    cartButton.addEventListener('click', openCart);
+    closeCartBtn.addEventListener('click', closeCart);
+    cartOverlay.addEventListener('click', closeCart);
+
+    // Event delegation for all product grids
+    document.addEventListener('click', e => {
+        if (e.target.classList.contains('add-to-cart-btn')) {
+            addToCart(e.target.dataset.name);
+        }
+    });
+
+    cartItemsContainer.addEventListener('click', e => {
+        if (e.target.classList.contains('remove-btn')) {
+            removeFromCart(e.target.dataset.name);
+        }
+    });
+    
+    cartItemsContainer.addEventListener('change', e => {
+        if (e.target.classList.contains('quantity-input')) {
+            const newQuantity = parseInt(e.target.value, 10);
+            changeQuantity(e.target.dataset.name, newQuantity);
+        }
+    });
+
+    // --- INITIALIZATION ---
+    document.addEventListener('DOMContentLoaded', () => {
+        displayProducts();
+        renderCart();
+    });
+</script>
+</body>
+</html>
